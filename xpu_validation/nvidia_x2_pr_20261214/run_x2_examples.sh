@@ -9,7 +9,7 @@ echo "ROLL $(git -C $R log --oneline -1) | vllm $(python -c 'import vllm; print(
 for c in $CASES; do
   launcher=start_diffusion_pipeline.py; [ "$c" = qi_rollout ] && launcher=start_diffusion_rollout_pipeline.py
   rm -rf $WORK/output/$c $R/output
-  ( cd $R && PYTHONPATH=$R DIFFUSION_ATTENTION_BACKEND=TORCH_SDPA timeout ${CASE_TIMEOUT:-1500} python examples/$launcher \
+  ( cd $R && PYTHONPATH=$R${EXTRA_PYTHONPATH:+:$EXTRA_PYTHONPATH} DIFFUSION_ATTENTION_BACKEND=TORCH_SDPA timeout ${CASE_TIMEOUT:-1500} python examples/$launcher \
       --config_path x2_upstream_2gpu --config_name $c ) > $O/$c.log 2>&1
   echo "rc=$?" > $O/$c.rc
   python $K/x2_summary.py $O/$c.log > $O/$c.summary.txt
