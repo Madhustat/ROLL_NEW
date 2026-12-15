@@ -78,7 +78,7 @@ for name, rel in EXAMPLES.items():
     walk(cfg)
     out = f"{WORK}/output/{name}"
     top = {
-        "max_steps": 3 if "diff_nft" in name else 2, "rollout_batch_size": 4, "num_gpus_per_node": 2,
+        "max_steps": int(os.environ["X2_MAX_STEPS"]) if os.environ.get("X2_MAX_STEPS") else (3 if "diff_nft" in name else 2), "rollout_batch_size": 4, "num_gpus_per_node": 2,
         "logging_dir": f"{out}/logs", "output_dir": out,
     }
     for k in ("eval_steps", "save_steps"):
