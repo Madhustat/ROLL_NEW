@@ -16,6 +16,7 @@ COUNTS = {
     "ocr_score_lines": r"\"score\": [0-9.]+",
 }
 text = re.sub(r"\x1b\[[0-9;]*m", "", open(sys.argv[1], errors="replace").read())
+text = re.sub(r"np\.(?:float|int)\d*\(([^()]*)\)", r"\1", text)  # numpy 2 prints np.float64(x)
 for line in text.splitlines():
     m = re.search(r"DiffusionPipeline train metrics step=(\d+) metrics=(\{.*\})", line)
     if m:
