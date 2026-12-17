@@ -1,0 +1,13 @@
+diff --git a/roll/pipeline/distill/distill_worker.py b/roll/pipeline/distill/distill_worker.py
+index dbebbb8..2ee0e7b 100644
+--- a/roll/pipeline/distill/distill_worker.py
++++ b/roll/pipeline/distill/distill_worker.py
+@@ -85,7 +85,7 @@ class StudentWorker(Worker):
+                 metrics=metrics,
+                 metric_infix=f"{self.cluster_name}/train_step",
+                 is_offload_states=is_offload_states,
+-                load_kwargs={"include": None},
++                load_kwargs={"include": [OffloadStateType.model_params, OffloadStateType.other_params]},
+         ):
+             data = data.to(current_platform.device_type)
+             if self.rank_info.is_pipeline_last_stage:

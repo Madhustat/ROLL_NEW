@@ -1,0 +1,15 @@
+diff --git a/roll/distributed/strategy/hf_strategy.py b/roll/distributed/strategy/hf_strategy.py
+index 5836d8e..e591641 100644
+--- a/roll/distributed/strategy/hf_strategy.py
++++ b/roll/distributed/strategy/hf_strategy.py
+@@ -48,6 +48,10 @@ class HfInferStrategy(InferenceStrategy):
+ 
+         self.tokenizer = default_tokenizer_provider(model_args=self.worker_config.model_args)
+ 
++        # A one-device worker loads the whole model on its own device instead of spreading it over every visible device.
++        if self.worker_config.num_gpus_per_worker == 1 and self.worker_config.model_args.device_map in ("auto", "balanced", "balanced_low_0", "sequential"):
++            self.worker_config.model_args.device_map = {"": current_platform.current_device()}
++
+         self.model = model_provider(
+             tokenizer=self.tokenizer, model_args=self.worker_config.model_args, is_trainable=False
+         )

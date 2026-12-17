@@ -1,0 +1,73 @@
+# VL matrix case VL_distill: upstream distill/off_policy/vlm/distill_vl_fsdp2.yaml on 2 XPUs:
+# student Qwen2-VL-2B (was 7B) on XPU0 with CPU offload, teacher Qwen2.5-VL-3B (was 32B) on XPU1, sdpa, 16-row GeoQA subset (4 steps)
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+exp_name: xpu_VL_distill
+seed: 42
+logging_dir: ${oc.env:ROLL_WORK}/output/logs
+output_dir: ${oc.env:ROLL_WORK}/output
+checkpoint_config:
+  type: file_system
+  output_dir: ${oc.env:ROLL_WORK}/checkpoints/xpu_VL_distill
+save_steps: 100
+logging_steps: 1
+resume_from_checkpoint: false
+student_pretrain: ${oc.env:ROLL_WORK}/models/Qwen2-VL-2B-Instruct
+teacher_pretrain: ${oc.env:ROLL_WORK}/models/Qwen2.5-VL-3B-Instruct
+logits_topk: 64
+distill_loss_weight: 0.85
+kd_objective: forward_kl
+distill_on_prompt: true
+logits_transfer_backend: nccl-only
+sequence_length: 1024
+max_grad_norm: 1.0
+student:
+  model_args:
+    attn_implementation: sdpa
+    disable_gradient_checkpointing: false
+    dtype: bf16
+    model_type: null
+    model_name_or_path: ${student_pretrain}
+  training_args:
+    learning_rate: 2.0e-05
+    weight_decay: 0.01
+    lr_scheduler_type: constant
+    per_device_train_batch_size: 1
+    gradient_accumulation_steps: 4
+    warmup_steps: 0
+    num_train_epochs: 1
+  data_args:
+    template: qwen2-vl
+    file_name: ${oc.env:ROLL_WORK}/data/geoqa_small/
+    dataset_dir: ./
+    preprocessing_num_workers: 4
+  strategy_args:
+    strategy_name: fsdp2_train
+    strategy_config:
+      enable_mix_precision: true
+      fsdp_size: 1
+      reshard_after_forward: true
+      offload_policy: true
+  device_mapping: list(range(0,1))
+teacher:
+  model_args:
+    attn_implementation: sdpa
+    disable_gradient_checkpointing: true
+    dtype: bf16
+    model_name_or_path: ${teacher_pretrain}
+  data_args:
+    template: qwen2-vl
+  training_args:
+    per_device_train_batch_size: 1
+  strategy_args:
+    strategy_name: fsdp2_infer
+    strategy_config:
+      fsdp_size: 1
+      reshard_after_forward: true
+      offload_policy: false
+  device_mapping: list(range(1,2))
+system_envs:
+  RAY_PROFILING: '0'
+num_gpus_per_node: 2
