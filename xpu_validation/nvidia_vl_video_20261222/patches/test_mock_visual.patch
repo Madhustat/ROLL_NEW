@@ -1,0 +1,66 @@
+diff --git a/roll/models/model_providers.py b/roll/models/model_providers.py
+index 479367c..97e37d5 100644
+--- a/roll/models/model_providers.py
++++ b/roll/models/model_providers.py
+@@ -374,43 +374,26 @@ def patch_model(model, config, use_mcore):
+             else:
+                 ori_forward = type(model).forward
+ 
++            def _zero_vision_term(out):
++                if isinstance(out, torch.Tensor):
++                    return out.mean() * 0
++                values = out.values() if isinstance(out, dict) else out
++                return sum((_zero_vision_term(v) for v in values if v is not None), 0)
++
+             def _handle_missing_visual(self, inputs_embeds: "torch.FloatTensor"):
+-                if getattr(self.config, "model_type", None) == "qwen3_vl":
+-                    # Qwen3-VL vision forward returns (image_embeds, deepstack_embeds_list)
+-                    patch_dim = (
+-                        self.config.vision_config.in_channels
+-                        * self.config.vision_config.temporal_patch_size
+-                        * self.config.vision_config.patch_size
+-                        * self.config.vision_config.patch_size
+-                    )
+-                    mock_pixel_values = torch.zeros(
+-                        16,
+-                        patch_dim,
+-                        device=inputs_embeds.device,
+-                        dtype=inputs_embeds.dtype,
+-                    )
+-                    mock_grid_thw = torch.LongTensor([[1, 4, 4]]).to(inputs_embeds.device)
+-                    vision_out = self.visual(mock_pixel_values, grid_thw=mock_grid_thw)
+-                    image_embeddings = vision_out[0] if isinstance(vision_out, tuple) else vision_out
+-                    deepstack_list = vision_out[1] if isinstance(vision_out, tuple) and len(vision_out) > 1 else []
+-                    inputs_embeds = inputs_embeds + image_embeddings.mean() * 0
+-                    for emb in deepstack_list or []:
+-                        inputs_embeds = inputs_embeds + emb.mean() * 0
+-                    return inputs_embeds
+-
+-                mock_pixel_values = torch.zeros(
+-                    4,
+-                    self.config.vision_config.in_channels
+-                    * self.config.vision_config.temporal_patch_size
+-                    * self.config.vision_config.patch_size
+-                    * self.config.vision_config.patch_size,
+-                    device=inputs_embeds.device,
+-                    dtype=inputs_embeds.dtype,
++                visual = self.visual if hasattr(self, "visual") else self.model.visual
++                vision_config = self.config.vision_config
++                patch_dim = (
++                    vision_config.in_channels
++                    * vision_config.temporal_patch_size
++                    * vision_config.patch_size
++                    * vision_config.patch_size
+                 )
+-                mock_grid_thw = torch.LongTensor([[1, 2, 2]]).to(inputs_embeds.device)
+-                image_embeddings = self.visual(mock_pixel_values, grid_thw=mock_grid_thw)
+-                inputs_embeds = inputs_embeds + image_embeddings.mean() * 0
+-                return inputs_embeds
++                # Qwen3-VL merges 2x2 patches over a 4x4 grid; Qwen2-VL and Qwen2.5-VL use a 2x2 grid.
++                grid = 4 if getattr(self.config, "model_type", None) == "qwen3_vl" else 2
++                mock_pixel_values = torch.zeros(grid * grid, patch_dim, device=inputs_embeds.device, dtype=inputs_embeds.dtype)
++                mock_grid_thw = torch.LongTensor([[1, grid, grid]]).to(inputs_embeds.device)
++                return inputs_embeds + _zero_vision_term(visual(mock_pixel_values, grid_thw=mock_grid_thw))
+ 
+             def forward_patch(
+                 self,
