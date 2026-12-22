@@ -1,5 +1,6 @@
 import os
 
+import psutil
 import torch
 
 from ..utils.logging import get_logger
@@ -105,13 +106,15 @@ class XpuPlatform(Platform):
     @classmethod
     def get_hf_device_map_kwargs(cls, device_map) -> dict:
         assigned = os.environ.get(cls.assigned_devices_env_var)
-        if not assigned or not isinstance(device_map, str):
+        if not assigned or device_map not in ("auto", "balanced", "balanced_low_0", "sequential"):
             return {"device_map": device_map}
         # Every node-local XPU stays visible, so keep HF auto placement on the assigned XPUs.
         device_ids = [int(i) for i in assigned.split(",")]
         if len(device_ids) == 1:
             return {"device_map": {"": device_ids[0]}}
-        return {"device_map": device_map, "max_memory": {i: torch.xpu.mem_get_info(i)[0] for i in device_ids}}
+        max_memory = {i: torch.xpu.mem_get_info(i)[0] for i in device_ids}
+        max_memory["cpu"] = psutil.virtual_memory().available
+        return {"device_map": device_map, "max_memory": max_memory}
 
     @classmethod
     def get_vllm_worker_class(cls):
