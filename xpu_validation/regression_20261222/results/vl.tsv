@@ -1,0 +1,6 @@
+time	example	result	rc	steps	seconds	gpu_faults	health	placement	error
+12-22 21:34	VL_3b_lora_math	PASS	0	4/4	619	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 21:40	VL_rollout	PASS	0	NA/4	242	none	OK	actor_infer-0-G1:xpu1 	
+12-22 21:57	VL_2b_math_qwen2vl	PASS	0	4/4	914	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 22:15	VL_qwen3vl_2b_math	PASS	0	4/4	950	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 22:28	VL_sokoban_lora	PASS	0	NA/4	685	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 	

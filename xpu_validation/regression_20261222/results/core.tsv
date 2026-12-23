@@ -1,0 +1,92 @@
+time	example	result	rc	steps	seconds	gpu_faults	health	placement	error
+12-21 19:48	AG_frozen_lake	PASS	0	NA/6	420	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 	
+12-21 19:52	DPO_2xpu	PASS	0	NA/16	104	none	OK	actor_train-0-G0:xpu0 actor_train-1-G1:xpu1 reference-0-G0:xpu0 reference-1-G1:xpu1 	
+12-21 19:59	JUDGE_llm	PASS	0	4/4	292	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 reward-llm_judge-0-G1:xpu1 	
+12-21 20:05	base	PASS	0	4/4	247	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-21 20:12	W1b_sync_on	PASS	0	6/6	293	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-21 20:20	G1_async	PASS	0	4/4	211	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-21 20:27	PPO_gae_critic	PASS	0	4/4	292	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 critic-0-G0:xpu0 reference-0-G0:xpu0 	
+12-21 20:34	TP2_vllm_2xpu	PASS	0	4/4	283	none	OK	actor_infer-0-G01:xpu0 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-21 20:40	A0_colocated	PASS	0	4/4	252	none	OK	actor_infer-0-G0:xpu0 actor_infer-1-G1:xpu1 actor_train-0-G0:xpu0 actor_train-1-G1:xpu1 reference-0-G0:xpu0 reference-1-G1:xpu1 	
+12-21 20:46	B1_onedevice	PASS	0	4/4	252	none	OK	actor_infer-0-G0:xpu0 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-21 20:53	W1b_colocated	PASS	0	6/6	282	none	OK	actor_infer-0-G0:xpu0 actor_infer-1-G1:xpu1 actor_train-0-G0:xpu0 actor_train-1-G1:xpu1 reference-0-G0:xpu0 reference-1-G1:xpu1 	
+12-21 21:00	PPO_colocated	PASS	0	4/4	287	none	OK	actor_infer-0-G0:xpu0 actor_infer-1-G1:xpu1 actor_train-0-G0:xpu0 actor_train-1-G1:xpu1 critic-0-G0:xpu0 critic-1-G1:xpu1 reference-0-G0:xpu0 reference-1-G1:xpu1 	
+12-21 21:13	TOPR_critic_xpu1	PASS	0	4/4	649	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 critic-0-G1:xpu1 reference-0-G0:xpu0 reward-llm_judge-0-G1:xpu1 	
+12-21 21:22	q25_rlvr_8gpus	PASS	0	4/4	420	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 reward-llm_judge-0-G1:xpu1 	
+12-21 21:29	q25_llm_as_judge	PASS	0	4/4	298	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 reward-llm_judge-0-G1:xpu1 	
+12-21 21:40	dpo_3b	PASS	0	NA/16	532	none	OK	actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-21 21:44	sft_7b_10steps	PASS	0	NA/10	124	none	OK	sft_train-0-G0:xpu0 	
+12-21 21:54	q25_fsdp2_sp2_ga4_1k	PASS(1 step skipped by ROLL: all responses masked)	0	4/4	517	none	OK	actor_infer-0-G0:xpu0 actor_infer-1-G1:xpu1 actor_train-0-G0:xpu0 actor_train-1-G1:xpu1 reference-0-G0:xpu0 reference-1-G1:xpu1 reward-llm_judge-0-G1:xpu1 	
+12-21 22:01	TP2_aligned	PASS	0	4/4	282	none	OK	actor_infer-0-G01:xpu0 actor_train-0-G0:xpu0 actor_train-1-G1:xpu1 reference-0-G0:xpu0 reference-1-G1:xpu1 	
+12-21 22:37	W2b_sync_off	PASS	0	6/6	297	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-21 22:42	G2_async_is	PASS	0	4/4	211	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-21 22:49	D1_reinforce	PASS	0	4/4	246	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-21 22:55	D3_seq_is	PASS	0	4/4	257	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 04:16	D6_token_mean	PASS	0	4/4	247	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 04:22	D7_ppo_epochs2	PASS	0	4/4	272	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 04:28	E1_whiten	PASS	0	4/4	247	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 04:35	E3	PASS(1 step skipped by ROLL: all responses masked)	0	4/4	242	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 04:41	E5	PASS	0	4/4	277	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 04:48	F1	PASS	0	4/4	303	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 04:55	F2	PASS	0	4/4	267	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 05:01	H1	PASS	0	4/4	267	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 05:07	RPP_reinforce_pp	PASS	0	4/4	246	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 05:14	PG_topr	PASS	0	4/4	247	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 05:20	PG_tis	PASS	0	4/4	247	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 07:56	PG_cispo	PASS	0	4/4	252	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 08:02	PG_kimi15	PASS	0	4/4	252	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 08:09	LPPO_liteppo	PASS	0	4/4	293	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 critic-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 08:24	FILTER_query	PASS	0	4/4	756	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 08:31	QWEN3_06b	PASS	0	4/4	272	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 08:38	M_1P5B	PASS	0	4/4	298	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 08:48	M_1P5B_offload	PASS	0	4/4	502	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 08:54	TQ_transfer_queue	PASS	0	4/4	256	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 09:00	PROF_profiler	PASS	0	2/2	196	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 09:05	RESUME_a_save	PASS	0	2/2	216	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 09:11	RESUME_b_load	PASS	0	2/2	222	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 09:18	LORA	PASS	0	4/4	287	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 	
+12-22 09:24	B1_onedevice_qwen3	PASS	0	4/4	278	none	OK	actor_infer-0-G0:xpu0 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 09:35	M_1P5B_offload_B1	PASS	0	4/4	522	none	OK	actor_infer-0-G0:xpu0 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 09:39	DPO_fsdp2ref_reshard	PASS	0	NA/16	109	none	OK	actor_train-0-G0:xpu0 actor_train-1-G1:xpu1 reference-0-G0:xpu0 reference-1-G1:xpu1 	
+12-22 09:43	DPO_1xpu	PASS	0	NA/16	94	none	OK	actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 09:46	DPO_fsdp2ref_reshard_retry	PASS	0	NA/16	110	none	OK	actor_train-0-G0:xpu0 actor_train-1-G1:xpu1 reference-0-G0:xpu0 reference-1-G1:xpu1 	
+12-22 10:14	SFT_1xpu	FAIL(time limit)	NA	NA/16	1504	none	OK	sft_train-0-G0:xpu0 	
+12-22 10:49	SFT_1xpu_val500	PASS	0	NA/16	1988	none	OK	sft_train-0-G0:xpu0 	
+12-22 10:56	AG_frozen_lake_async	PASS	0	NA/6	323	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 	
+12-22 11:01	AG_frozen_lake_gigpo	FAIL	1	NA/6	160	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	AttributeError: 'Tensor' object has no attribute 'astype'. Did you mean: 'dtype'?
+12-22 11:10	AG_frozen_lake_coloc	PASS	0	NA/6	415	none	OK	actor_infer-0-G0:xpu0 actor_train-0-G0:xpu0 	
+12-22 11:18	AG_frozen_lake_partialgpu	PASS	0	NA/6	338	none	OK	actor_infer-0-G0:xpu0 actor_infer-1-G1:xpu1 actor_train-0-G0:xpu0 	
+12-22 11:27	AG_frozen_lake_pg_var	PASS	0	NA/6	435	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 	
+12-22 11:37	AG_frozen_lake_pg_var_is_correct	PASS	0	NA/6	491	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 	
+12-22 11:45	AG_partial_rollout	PASS	0	NA/6	324	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 	
+12-22 11:53	AG_sokoban	PASS	0	NA/6	359	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 	
+12-22 12:01	AG_sokoban_dynbatch	PASS	0	NA/6	384	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 	
+12-22 12:11	AG_sokoban_ppo	PASS	0	NA/6	451	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 critic-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 12:22	AG_sokoban_sao	PASS	0	NA/6	537	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 critic-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 12:30	AG_sokoban_ppo_async	PASS	0	NA/6	374	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 critic-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 12:39	AG_sokoban_sao_async	PASS	0	NA/6	455	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 critic-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 12:44	AG_sokoban_native	FAIL	1	NA/6	145	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 	AttributeError: 'Tensor' object has no attribute 'astype'. Did you mean: 'dtype'?
+12-22 12:48	AG_sokoban_agent_runner	FAIL	1	NA/6	119	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 	ray.exceptions.RayTaskError(AssertionError): ray::RolloutScheduler.initialize() (pid=4049836, ip=<redacted>, actor_id=ba294a3fb2ed3198ed35337401000000, repr=
+12-22 12:53	AG_rollout_only	PASS	0	NA/4	186	none	OK	actor_infer-0-G0:xpu0 actor_infer-1-G1:xpu1 	
+12-22 13:00	DI_onpolicy	PASS	0	NA/4	272	none	OK	student_infer-0-G1:xpu1 student_train-0-G0:xpu0 teacher-0-G0:xpu0 	
+12-22 13:06	DI_onpolicy_coloc	PASS	0	NA/4	277	none	OK	student_infer-0-G0:xpu0 student_train-0-G0:xpu0 teacher-0-G0:xpu0 	
+12-22 13:34	DI_offpolicy_ncclonly	PASS	0	NA/8	1550	none	OK	student-0-G0:xpu0 teacher-0-G1:xpu1 	
+12-22 14:02	DI_offpolicy_ray	PASS	0	NA/8	1566	none	OK	student-0-G0:xpu0 teacher-0-G1:xpu1 	
+12-22 14:29	VL_3b_math	PASS	0	NA/4	1511	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 15:15	L3_40steps	PASS	0	40/40	2579	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 15:23	ex_grpo	PASS	0	4/4	374	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 reward-llm_judge-0-G1:xpu1 	
+12-22 15:31	ex_gspo	PASS	0	4/4	369	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 reward-llm_judge-0-G1:xpu1 	
+12-22 15:39	ex_reinforce_pp	PASS(1 step skipped by ROLL: all responses masked)	0	4/4	369	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 reward-llm_judge-0-G1:xpu1 	
+12-22 15:47	ex_ppo	PASS	0	4/4	328	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 critic-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 15:56	ex_total_rl_options	PASS	0	4/4	415	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 reward-llm_judge-0-G1:xpu1 	
+12-22 16:05	q25_rlvr_config	PASS	0	4/4	420	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 reward-llm_judge-0-G1:xpu1 	
+12-22 16:13	q25_seperate	PASS	0	4/4	411	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 reward-llm_judge-0-G1:xpu1 	
+12-22 16:22	q25_offpolicy	PASS(1 step skipped by ROLL: all responses masked)	0	4/4	374	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 16:39	ex_raft_pp	PASS	0	4/4	940	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 reward-llm_judge-0-G1:xpu1 	
+12-22 16:59	q25_async	PASS	0	4/4	1072	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 17:48	q3_rlvr_fsdp2	PASS(1 step skipped by ROLL: all responses masked)	0	4/4	2824	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 reward-llm_judge-0-G1:xpu1 	
+12-22 18:40	q3_rlvr_fsdp2_wo_offload	PASS	0	4/4	2971	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 reward-llm_judge-0-G1:xpu1 	
+12-22 18:50	ex_topr_small	PASS	0	4/4	461	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 critic-0-G0:xpu0 reference-0-G0:xpu0 reward-llm_judge-0-G1:xpu1 	
+12-22 19:08	q25_dynamic_batching	PASS	0	4/4	960	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 reward-llm_judge-0-G1:xpu1 	
+12-22 19:23	q25_fsdp2_sp2_ga4	PASS	0	4/4	772	none	OK	actor_infer-0-G0:xpu0 actor_infer-1-G1:xpu1 actor_train-0-G0:xpu0 actor_train-1-G1:xpu1 reference-0-G0:xpu0 reference-1-G1:xpu1 reward-llm_judge-0-G1:xpu1 	
+12-22 19:34	q25_fsdp2_sp2_ga4_small	PASS(1 step skipped by ROLL: all responses masked)	0	4/4	537	none	OK	actor_infer-0-G0:xpu0 actor_infer-1-G1:xpu1 actor_train-0-G0:xpu0 actor_train-1-G1:xpu1 reference-0-G0:xpu0 reference-1-G1:xpu1 reward-llm_judge-0-G1:xpu1 	

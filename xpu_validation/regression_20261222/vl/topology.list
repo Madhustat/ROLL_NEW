@@ -1,0 +1,18 @@
+# VL suite: 10 regression cases
+VL_distill|start_distill_vl_pipeline.py|VL_distill|agentic|4|3000|900
+VL_2b_lora_coloc_dp2|start_rlvr_vl_pipeline.py|VL_2b_lora_coloc_dp2|rlvr|4|3000|900
+VL_2b_lora_coloc_tp2|start_rlvr_vl_pipeline.py|VL_2b_lora_coloc_tp2|rlvr|4|3000|900
+VL_2b_math_qwen2vl|start_rlvr_vl_pipeline.py|VL_2b_math_qwen2vl|rlvr|4|3600|900
+VL_3b_lora_math|start_rlvr_vl_pipeline.py|VL_3b_lora_math|rlvr|4|3000|900
+VL_3b8l_math|start_rlvr_vl_pipeline.py|VL_3b8l_math|rlvr|4|3600|900
+VL_qwen3vl_2b_math|start_rlvr_vl_pipeline.py|VL_qwen3vl_2b_math|rlvr|4|3600|900
+VL_rollout|start_rlvr_vl_rollout_pipeline.py|VL_3b_math|agentic|4|2400|900
+VL_sokoban_lora|start_agentic_pipeline.py|VL_sokoban_lora|agentic|4|3000|900
+VL_geo3k_qwen3vl|start_agentic_pipeline.py|VL_geo3k_qwen3vl|agentic|3|3600|900
+# VL gap cases: async generation and DeepEyes
+VL_async_qwen3vl_2b_math|start_rlvr_vl_pipeline.py|VL_async_qwen3vl_2b_math|rlvr|4|3600|900
+VL_async_3b_lora_math|start_rlvr_vl_pipeline.py|VL_async_3b_lora_math|rlvr|4|3600|900
+VL_deepeyes_qwen3vl_2b|start_agentic_pipeline.py|VL_deepeyes_qwen3vl_2b|agentic|4|3600|900
+# Video RLVR: fails on two upstream ROLL bugs (also on CUDA); run only with EXTRA_ENV=FORCE_QWENVL_VIDEO_READER=decord
+VL_video_qwen3vl_2b|start_rlvr_vl_pipeline.py|VL_video_qwen3vl_2b|rlvr|4|3600|900
+VL_video_3b_lora|start_rlvr_vl_pipeline.py|VL_video_3b_lora|rlvr|4|3600|900

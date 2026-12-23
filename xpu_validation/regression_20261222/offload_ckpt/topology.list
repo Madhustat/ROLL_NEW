@@ -1,0 +1,3 @@
+# FSDP2 CPU-offload checkpoint save/resume (run in order; O_resume loads checkpoint-$CKPT_STEP, default 2)
+O_save|start_rlvr_pipeline.py|O_save|rlvr|4|2400|420|keep_ckpt_after
+O_resume|start_rlvr_pipeline.py|O_resume|rlvr|1|2400|420|uses_ckpt

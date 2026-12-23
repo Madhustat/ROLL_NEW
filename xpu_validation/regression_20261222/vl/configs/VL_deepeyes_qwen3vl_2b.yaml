@@ -1,0 +1,177 @@
+# VL gap case VL_deepeyes_qwen3vl_2b: VL_geo3k_qwen3vl.yaml layout + env/judge/env manager of examples/agentic_deepeyes/deepeyes.yaml (DeepEyes-47k data_0.1.2 parquet; judge Qwen2.5-0.5B-Instruct on XPU 1) ; vLLM 0.31 name mm_processor_cache_gb: 0 for the example's disable_mm_preprocessor_cache
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+exp_name: xpu_VL_deepeyes_qwen3vl_2b
+seed: 42
+logging_dir: ${oc.env:ROLL_WORK}/output/logs
+output_dir: ${oc.env:ROLL_WORK}/output
+render_save_dir: ${oc.env:ROLL_WORK}/render
+system_envs:
+  USE_MODELSCOPE: '0'
+track_with: tensorboard
+tracker_kwargs:
+  log_dir: ${oc.env:ROLL_WORK}/tensorboard/xpu_VL_deepeyes_qwen3vl_2b
+checkpoint_config:
+  type: file_system
+  output_dir: ${oc.env:ROLL_WORK}/checkpoints/xpu_VL_deepeyes_qwen3vl_2b
+num_gpus_per_node: 2
+max_steps: 4
+save_steps: 0
+logging_steps: 1
+eval_steps: 0
+resume_from_checkpoint: false
+rollout_batch_size: 8
+val_batch_size: 8
+prompt_length: 4096
+response_length: 512
+sequence_length: 8192
+adv_estimator: grpo
+ppo_epochs: 1
+use_pg_clip_range: true
+pg_clip_low: 0.2
+pg_clip_high: 0.28
+whiten_advantages: false
+add_token_level_kl: false
+use_kl_loss: false
+init_kl_coef: 0.0
+kl_loss_coef: 0.0
+entropy_loss_coef: 0.0
+max_grad_norm: 1.0
+reward_clip: 1.0
+pretrain: ${oc.env:ROLL_WORK}/models/Qwen3-VL-2B-Instruct
+reward_normalization:
+  grouping: traj_group_id
+  method: mean_std
+actor_train:
+  model_args:
+    attn_implementation: sdpa
+    disable_gradient_checkpointing: false
+    dtype: bf16
+    model_type: null
+    freeze_module_prefix: model.visual
+  training_args:
+    learning_rate: 1.0e-06
+    lr_scheduler_type: constant
+    weight_decay: 0.1
+    adam_beta1: 0.9
+    adam_beta2: 0.98
+    per_device_train_batch_size: 1
+    gradient_accumulation_steps: 8
+    warmup_steps: 0
+  strategy_args:
+    strategy_name: fsdp2_train
+    strategy_config:
+      enable_mix_precision: true
+      reshard_after_forward: true
+      offload_policy: true
+  device_mapping: list(range(0,1))
+  infer_batch_size: 1
+  offload_nccl: false
+  use_dynamic_batching_in_train: true
+  max_tokens_per_microbatch_in_train: 8192
+  sequence_length_round_in_train: 8
+  use_dynamic_batching_in_infer: true
+  max_tokens_per_microbatch_in_infer: 8192
+  sequence_length_round_in_infer: 8
+actor_infer:
+  model_args:
+    disable_gradient_checkpointing: true
+    dtype: bf16
+  generating_args:
+    max_new_tokens: ${response_length}
+    top_p: 1.0
+    top_k: -1
+    num_beams: 1
+    temperature: 1.0
+    num_return_sequences: 1
+  strategy_args:
+    strategy_name: vllm
+    strategy_config:
+      tensor_parallel_size: 1
+      gpu_memory_utilization: 0.45
+      max_model_len: 8192
+      enforce_eager: true
+      block_size: 16
+      enable_prefix_caching: false
+      mm_processor_cache_gb: 0
+  device_mapping: list(range(1,2))
+  offload_nccl: false
+reference:
+  model_args:
+    attn_implementation: sdpa
+    disable_gradient_checkpointing: true
+    dtype: bf16
+    model_type: null
+  strategy_args:
+    strategy_name: hf_infer
+    strategy_config: null
+  device_mapping: list(range(0,1))
+  infer_batch_size: 1
+  offload_nccl: false
+  use_dynamic_batching_in_train: true
+  max_tokens_per_microbatch_in_train: 8192
+  sequence_length_round_in_train: 8
+  use_dynamic_batching_in_infer: true
+  max_tokens_per_microbatch_in_infer: 8192
+  sequence_length_round_in_infer: 8
+max_actions_per_traj: 3
+train_env_manager:
+  max_env_num_per_worker: 8
+  num_env_groups: 2
+  group_size: 4
+  tags:
+  - deepeyes
+  num_groups_partition:
+  - 2
+val_env_manager:
+  max_env_num_per_worker: 8
+  num_env_groups: 8
+  group_size: 1
+  tags:
+  - deepeyes
+  num_groups_partition:
+  - 8
+custom_envs:
+  deepeyes:
+    env_type: deepeyes
+    max_steps: ${max_actions_per_traj}
+    max_tokens_per_step: ${response_length}
+    env_manager_cls: roll.pipeline.agentic.env_manager.vl_traj_env_manager.VLTrajEnvManager
+    use_thread_lock: true
+    agent_system_template: ''
+    pre_step_template: ''
+    next_step_template: ''
+    env_config:
+      data_args:
+        file_name: ${oc.env:ROLL_WORK}/data/deepeyes/data_0.1.2_visual_toolbox_v2.parquet
+        preprocessing_num_workers: 4
+      max_steps: ${max_actions_per_traj}
+      seed: ${seed}
+      mode: train
+      epoch: 0
+      idx: 0
+      acc_weight: 0.8
+      format_weight: 0.2
+      tool_weight: 1.2
+      enable_thinking: false
+reward:
+  name: deepeyes_reward
+  model_args:
+    model_name_or_path: __JUDGE_MODEL_DIR__
+    dtype: bf16
+  generating_args:
+    temperature: 0.3
+    max_new_tokens: 128
+  data_args:
+    template: qwen2_5
+  strategy_args:
+    strategy_name: vllm
+    strategy_config:
+      gpu_memory_utilization: 0.25
+      block_size: 16
+      load_format: auto
+      max_model_len: 4096
+      enforce_eager: true
+  device_mapping: list(range(1,2))

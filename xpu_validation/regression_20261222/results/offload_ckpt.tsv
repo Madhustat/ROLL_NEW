@@ -1,0 +1,3 @@
+time	example	result	rc	steps	seconds	gpu_faults	health	placement	error
+12-22 21:16	O_save	PASS	0	4/4	302	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 21:21	O_resume	PASS	0	1/1	196	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	

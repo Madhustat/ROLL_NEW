@@ -1,0 +1,9 @@
+time	example	result	rc	steps	seconds	gpu_faults	health	placement	error
+12-22 05:37	VL_async_qwen3vl_2b_math	PASS	0	4/4	894	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 05:48	VL_async_3b_lora_math	PASS	0	4/4	553	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	
+12-22 05:53	VL_video_qwen3vl_2b	FAIL	1	0/4	165	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	ray.exceptions.RayTaskError(RuntimeError): ray::DynamicSamplingScheduler.get_batch() (pid=3151515, ip=<redacted>, actor_id=582d841851df59c272463db901000000, 
+12-22 05:58	VL_video_3b_lora	FAIL	1	0/4	181	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	ray.exceptions.RayTaskError(RuntimeError): ray::DynamicSamplingScheduler.get_batch() (pid=3170563, ip=<redacted>, actor_id=451079b528a5d2b1ef34d67d01000000, 
+12-22 06:02	VL_deepeyes_qwen3vl_2b	FAIL	1	NA/4	94	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 deepeyes_reward-0-G1:xpu1 	ray.exceptions.RayTaskError(TypeError): ray::InferWorker.initialize() (pid=3191829, ip=<redacted>, actor_id=2179adcc224b72560ac181f901000000, repr=InferWorke
+12-22 06:07	VL_video_qwen3vl_2b	FAIL	1	0/4	206	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	ray.exceptions.RayTaskError(AttributeError): ray::ActorWorker.compute_log_probs() (pid=3210825, ip=<redacted>, actor_id=30f3c3e0466ba39b703c2e8601000000, rep
+12-22 06:13	VL_video_3b_lora	FAIL	1	0/4	185	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 reference-0-G0:xpu0 	ray.exceptions.RayTaskError(EngineGenerateError): ray::DynamicSamplingScheduler.get_batch() (pid=3233309, ip=<redacted>, actor_id=2469328e8f0eefa4b1349127010
+12-22 06:50	VL_deepeyes_qwen3vl_2b	PASS	0	NA/4	2126	none	OK	actor_infer-0-G1:xpu1 actor_train-0-G0:xpu0 deepeyes_reward-0-G1:xpu1 	

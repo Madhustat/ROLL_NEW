@@ -1,0 +1,14 @@
+# LoRA suite: 13 cases (name|launcher|config|kind|steps|time limit s|stall s|flag)
+L2_all_linear|start_rlvr_pipeline.py|L2_all_linear|rlvr|4|1800|420
+L3_qwen3_tied|start_rlvr_pipeline.py|L3_qwen3_tied|rlvr|4|1800|420
+L4_coloc_dp2|start_rlvr_pipeline.py|L4_coloc_dp2|rlvr|4|1800|420
+L5_coloc_tp2|start_rlvr_pipeline.py|L5_coloc_tp2|rlvr|4|1800|420
+L6_coloc_seqpack|start_rlvr_pipeline.py|L6_coloc_seqpack|rlvr|4|1800|420
+L7_coloc_dynbatch|start_rlvr_pipeline.py|L7_coloc_dynbatch|rlvr|4|1800|420
+L8_coloc_ulysses2_fa2|start_rlvr_pipeline.py|L8_coloc_ulysses2_fa2|rlvr|4|1800|420
+L9a_save|start_rlvr_pipeline.py|L9a_save|rlvr|2|1800|420|keep_ckpt_after
+L9b_resume|start_rlvr_pipeline.py|L9b_resume|rlvr|2|1800|420|uses_ckpt
+L1_upstream_fsdp2_lora_2xpu|start_rlvr_pipeline.py|L1_upstream_fsdp2_lora_2xpu|rlvr|4|2400|600
+L10_moe_attn|start_rlvr_pipeline.py|L10_moe_attn|rlvr|4|2400|600
+L11_moe_all_linear|start_rlvr_pipeline.py|L11_moe_all_linear|rlvr|4|2400|600
+L12_agentic_sokoban|start_agentic_pipeline.py|L12_agentic_sokoban|agentic|4|2400|600
